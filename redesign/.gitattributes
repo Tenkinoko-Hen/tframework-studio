@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.zip binary
+*.png binary
+tests/golden/*.json linguist-generated

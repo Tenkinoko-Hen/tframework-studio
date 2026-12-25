@@ -1,0 +1,1534 @@
+{
+ "name": "主用采样保险 A 相熔断",
+ "why": "电源没问题，控制器看错了。输入端子三相正常、采样端子缺一相，综合正常灯不灭；跨保险两端能量到 231 V。",
+ "request": {
+  "station": {
+   "components": [
+    {
+     "id": "HV_IN",
+     "name": "一级贯通进线",
+     "zone": "hv",
+     "category": "power",
+     "baseValue": 1,
+     "valueType": "voltage_hv",
+     "meshId": "MESH_HV_IN",
+     "side": "I",
+     "cabinet": "H1",
+     "params": {"kv":10,"deg":0}
+    },
+    {"id":"VP101","name":"进线带电显示器","zone":"hv","category":"lamp","baseValue":1,"valueType":"vpis","meshId":"MESH_VP101","side":"I","cabinet":"H1","params":{}},
+    {"id":"QF101","name":"进线负荷开关","zone":"hv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_QF101","side":"I","cabinet":"H1","params":{}},
+    {
+     "id": "HV_BUS",
+     "name": "10 kV 母线",
+     "zone": "hv",
+     "category": "bus",
+     "baseValue": 1,
+     "valueType": "voltage_hv",
+     "meshId": "MESH_HV_BUS",
+     "side": "I",
+     "cabinet": "H2",
+     "params": {}
+    },
+    {"id":"QF102","name":"出线负荷开关","zone":"hv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_QF102","side":"I","cabinet":"H2","params":{}},
+    {"id":"HV_OUT","name":"出线带电显示器","zone":"hv","category":"lamp","baseValue":1,"valueType":"vpis","meshId":"MESH_HV_OUT","side":"I","cabinet":"H2","params":{}},
+    {
+     "id": "QF103",
+     "name": "变出负荷开关",
+     "zone": "hv",
+     "category": "switch",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_QF103",
+     "side": "I",
+     "cabinet": "H3",
+     "params": {"fuse":"FU103"}
+    },
+    {
+     "id": "ES103",
+     "name": "变出接地开关",
+     "zone": "hv",
+     "category": "switch",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_ES103",
+     "side": "I",
+     "cabinet": "H3",
+     "params": {"earth":1}
+    },
+    {
+     "id": "TP_HV",
+     "name": "熔断器上口验电点",
+     "zone": "hv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_hv",
+     "meshId": "MESH_TP_HV",
+     "side": "I",
+     "cabinet": "H3",
+     "params": {}
+    },
+    {
+     "id": "FU103",
+     "name": "高压熔断器组",
+     "zone": "hv",
+     "category": "protection",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_FU103",
+     "side": "I",
+     "cabinet": "H3",
+     "params": {"trips":"QF103"}
+    },
+    {
+     "id": "FF103",
+     "name": "熔断指示牌",
+     "zone": "hv",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "flag",
+     "meshId": "MESH_FF103",
+     "side": "I",
+     "cabinet": "H3",
+     "params": {"signal":"striker:FU103"}
+    },
+    {"id":"VP103","name":"变出带电显示器","zone":"hv","category":"lamp","baseValue":1,"valueType":"vpis","meshId":"MESH_VP103","side":"I","cabinet":"H3","params":{}},
+    {
+     "id": "T1",
+     "name": "10/0.4 kV 变压器",
+     "zone": "tr",
+     "category": "transformer",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_T1",
+     "side": "I",
+     "cabinet": "TR1",
+     "params": {"group":"Dyn11","trips":"QF103"}
+    },
+    {
+     "id": "TC1",
+     "name": "变压器温控器",
+     "zone": "tr",
+     "category": "meter",
+     "baseValue": 1,
+     "valueType": "temperature",
+     "meshId": "MESH_TC1",
+     "side": "I",
+     "cabinet": "TR1",
+     "params": {"signal":"temp:T1"}
+    },
+    {
+     "id": "TP_T1",
+     "name": "总进线断路器上口",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_T1",
+     "side": "I",
+     "cabinet": "L1",
+     "params": {}
+    },
+    {"id":"M_TR","name":"总进线电压表","zone":"lv","category":"meter","baseValue":1,"valueType":"voltage_lv","meshId":"MESH_M_TR","side":"I","cabinet":"L1","params":{}},
+    {"id":"Q401","name":"低压总进线断路器","zone":"lv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_Q401","side":"I","cabinet":"L1","params":{}},
+    {
+     "id": "TP_Q401",
+     "name": "总进线断路器下口",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_Q401",
+     "side": "I",
+     "cabinet": "L1",
+     "params": {}
+    },
+    {
+     "id": "TP_LV1",
+     "name": "双切主用输入端子",
+     "zone": "ats",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_LV1",
+     "side": "I",
+     "cabinet": "S",
+     "params": {}
+    },
+    {"id":"FS1","name":"主用采样保险","zone":"ats","category":"protection","baseValue":1,"valueType":"boolean","meshId":"MESH_FS1","side":"I","cabinet":"S","params":{}},
+    {
+     "id": "TP_FS1",
+     "name": "主用采样端子",
+     "zone": "ats",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_FS1",
+     "side": "I",
+     "cabinet": "S",
+     "params": {}
+    },
+    {
+     "id": "HV_IN2",
+     "name": "综合贯通进线",
+     "zone": "hv",
+     "category": "power",
+     "baseValue": 1,
+     "valueType": "voltage_hv",
+     "meshId": "MESH_HV_IN2",
+     "side": "II",
+     "cabinet": "H4",
+     "params": {"kv":9.8,"deg":-8}
+    },
+    {"id":"VP201","name":"进线带电显示器","zone":"hv","category":"lamp","baseValue":1,"valueType":"vpis","meshId":"MESH_VP201","side":"II","cabinet":"H4","params":{}},
+    {"id":"QF201","name":"进线负荷开关","zone":"hv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_QF201","side":"II","cabinet":"H4","params":{}},
+    {
+     "id": "HV_BUS2",
+     "name": "10 kV 母线",
+     "zone": "hv",
+     "category": "bus",
+     "baseValue": 1,
+     "valueType": "voltage_hv",
+     "meshId": "MESH_HV_BUS2",
+     "side": "II",
+     "cabinet": "H5",
+     "params": {}
+    },
+    {"id":"QF202","name":"出线负荷开关","zone":"hv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_QF202","side":"II","cabinet":"H5","params":{}},
+    {"id":"HV_OUT2","name":"出线带电显示器","zone":"hv","category":"lamp","baseValue":1,"valueType":"vpis","meshId":"MESH_HV_OUT2","side":"II","cabinet":"H5","params":{}},
+    {
+     "id": "QF203",
+     "name": "变出负荷开关",
+     "zone": "hv",
+     "category": "switch",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_QF203",
+     "side": "II",
+     "cabinet": "H6",
+     "params": {"fuse":"FU203"}
+    },
+    {
+     "id": "ES203",
+     "name": "变出接地开关",
+     "zone": "hv",
+     "category": "switch",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_ES203",
+     "side": "II",
+     "cabinet": "H6",
+     "params": {"earth":1}
+    },
+    {
+     "id": "TP_HV2",
+     "name": "熔断器上口验电点",
+     "zone": "hv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_hv",
+     "meshId": "MESH_TP_HV2",
+     "side": "II",
+     "cabinet": "H6",
+     "params": {}
+    },
+    {
+     "id": "FU203",
+     "name": "高压熔断器组",
+     "zone": "hv",
+     "category": "protection",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_FU203",
+     "side": "II",
+     "cabinet": "H6",
+     "params": {"trips":"QF203"}
+    },
+    {
+     "id": "FF203",
+     "name": "熔断指示牌",
+     "zone": "hv",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "flag",
+     "meshId": "MESH_FF203",
+     "side": "II",
+     "cabinet": "H6",
+     "params": {"signal":"striker:FU203"}
+    },
+    {"id":"VP203","name":"变出带电显示器","zone":"hv","category":"lamp","baseValue":1,"valueType":"vpis","meshId":"MESH_VP203","side":"II","cabinet":"H6","params":{}},
+    {
+     "id": "T2",
+     "name": "10/0.4 kV 变压器",
+     "zone": "tr",
+     "category": "transformer",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_T2",
+     "side": "II",
+     "cabinet": "TR2",
+     "params": {"group":"Dyn11","trips":"QF203"}
+    },
+    {
+     "id": "TC2",
+     "name": "变压器温控器",
+     "zone": "tr",
+     "category": "meter",
+     "baseValue": 1,
+     "valueType": "temperature",
+     "meshId": "MESH_TC2",
+     "side": "II",
+     "cabinet": "TR2",
+     "params": {"signal":"temp:T2"}
+    },
+    {
+     "id": "TP_T2",
+     "name": "总进线断路器上口",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_T2",
+     "side": "II",
+     "cabinet": "L2",
+     "params": {}
+    },
+    {
+     "id": "M_TR2",
+     "name": "总进线电压表",
+     "zone": "lv",
+     "category": "meter",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_M_TR2",
+     "side": "II",
+     "cabinet": "L2",
+     "params": {}
+    },
+    {"id":"Q402","name":"低压总进线断路器","zone":"lv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_Q402","side":"II","cabinet":"L2","params":{}},
+    {
+     "id": "TP_Q402",
+     "name": "总进线断路器下口",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_Q402",
+     "side": "II",
+     "cabinet": "L2",
+     "params": {}
+    },
+    {
+     "id": "TP_LV2",
+     "name": "双切备用输入端子",
+     "zone": "ats",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_LV2",
+     "side": "II",
+     "cabinet": "S",
+     "params": {}
+    },
+    {"id":"FS2","name":"备用采样保险","zone":"ats","category":"protection","baseValue":1,"valueType":"boolean","meshId":"MESH_FS2","side":"II","cabinet":"S","params":{}},
+    {
+     "id": "TP_FS2",
+     "name": "备用采样端子",
+     "zone": "ats",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_FS2",
+     "side": "II",
+     "cabinet": "S",
+     "params": {}
+    },
+    {"id":"ATS","name":"双电源切换装置","zone":"ats","category":"ats","baseValue":1,"valueType":"boolean","meshId":"MESH_ATS","side":"","cabinet":"S","params":{}},
+    {
+     "id": "SA_ATS",
+     "name": "工作方式开关",
+     "zone": "ats",
+     "category": "control",
+     "baseValue": 1,
+     "valueType": "mode",
+     "meshId": "MESH_SA_ATS",
+     "side": "",
+     "cabinet": "S",
+     "params": {"signal":"ats:mode"}
+    },
+    {
+     "id": "L_I_OK",
+     "name": "主用电源灯",
+     "zone": "ats",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_I_OK",
+     "side": "",
+     "cabinet": "S",
+     "params": {"signal":"ats:ok:I"}
+    },
+    {
+     "id": "L_II_OK",
+     "name": "备用电源灯",
+     "zone": "ats",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_II_OK",
+     "side": "",
+     "cabinet": "S",
+     "params": {"signal":"ats:ok:II"}
+    },
+    {
+     "id": "L_I_ON",
+     "name": "主用合闸灯",
+     "zone": "ats",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_I_ON",
+     "side": "",
+     "cabinet": "S",
+     "params": {"signal":"ats:on:I"}
+    },
+    {
+     "id": "L_II_ON",
+     "name": "备用合闸灯",
+     "zone": "ats",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_II_ON",
+     "side": "",
+     "cabinet": "S",
+     "params": {"signal":"ats:on:II"}
+    },
+    {
+     "id": "L_ATS_ALM",
+     "name": "切换故障灯",
+     "zone": "ats",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_ATS_ALM",
+     "side": "",
+     "cabinet": "S",
+     "params": {"signal":"ats:alarm"}
+    },
+    {
+     "id": "LV_BUS",
+     "name": "0.4 kV 母线",
+     "zone": "lv",
+     "category": "bus",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_LV_BUS",
+     "side": "",
+     "cabinet": "S",
+     "params": {}
+    },
+    {"id":"M_BUS","name":"母线电压表","zone":"lv","category":"meter","baseValue":1,"valueType":"voltage_lv","meshId":"MESH_M_BUS","side":"","cabinet":"S","params":{}},
+    {
+     "id": "TP_BUS",
+     "name": "双切输出端子",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_BUS",
+     "side": "",
+     "cabinet": "S",
+     "params": {}
+    },
+    {"id":"QF_NI1","name":"空调馈线断路器","zone":"lv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_QF_NI1","side":"","cabinet":"N1","params":{}},
+    {
+     "id": "TP_NI1",
+     "name": "空调馈线端子",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_NI1",
+     "side": "",
+     "cabinet": "N1",
+     "params": {}
+    },
+    {
+     "id": "L_NI1",
+     "name": "空调运行灯",
+     "zone": "lv",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_NI1",
+     "side": "",
+     "cabinet": "N1",
+     "params": {"phase":"A"}
+    },
+    {
+     "id": "LD_NI1",
+     "name": "空调",
+     "zone": "lv",
+     "category": "load",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_LD_NI1",
+     "side": "",
+     "cabinet": "N1",
+     "params": {"phases":"ABC"}
+    },
+    {"id":"QF_NI2","name":"通信馈线断路器","zone":"lv","category":"switch","baseValue":1,"valueType":"boolean","meshId":"MESH_QF_NI2","side":"","cabinet":"N2","params":{}},
+    {
+     "id": "TP_NI2",
+     "name": "通信馈线端子",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_NI2",
+     "side": "",
+     "cabinet": "N2",
+     "params": {}
+    },
+    {
+     "id": "L_NI2",
+     "name": "通信运行灯",
+     "zone": "lv",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_NI2",
+     "side": "",
+     "cabinet": "N2",
+     "params": {"phase":"B"}
+    },
+    {
+     "id": "LD_NI2",
+     "name": "通信设备",
+     "zone": "lv",
+     "category": "load",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_LD_NI2",
+     "side": "",
+     "cabinet": "N2",
+     "params": {"phases":"B"}
+    },
+    {
+     "id": "QF_NI3",
+     "name": "直放站馈线断路器",
+     "zone": "lv",
+     "category": "switch",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_QF_NI3",
+     "side": "",
+     "cabinet": "N3",
+     "params": {}
+    },
+    {
+     "id": "TP_NI3",
+     "name": "直放站馈线端子",
+     "zone": "lv",
+     "category": "testpoint",
+     "baseValue": 1,
+     "valueType": "voltage_lv",
+     "meshId": "MESH_TP_NI3",
+     "side": "",
+     "cabinet": "N3",
+     "params": {}
+    },
+    {
+     "id": "L_NI3",
+     "name": "直放站运行灯",
+     "zone": "lv",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_NI3",
+     "side": "",
+     "cabinet": "N3",
+     "params": {"phase":"C"}
+    },
+    {
+     "id": "LD_NI3",
+     "name": "直放站",
+     "zone": "lv",
+     "category": "load",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_LD_NI3",
+     "side": "",
+     "cabinet": "N3",
+     "params": {"phases":"C"}
+    },
+    {
+     "id": "RTU",
+     "name": "远动终端",
+     "zone": "rtu",
+     "category": "control",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_RTU",
+     "side": "",
+     "cabinet": "R",
+     "params": {"battery":1}
+    },
+    {
+     "id": "L_RTU",
+     "name": "通信在线灯",
+     "zone": "rtu",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_L_RTU",
+     "side": "",
+     "cabinet": "R",
+     "params": {"signal":"rtu:online"}
+    },
+    {
+     "id": "SOE",
+     "name": "事件顺序记录",
+     "zone": "rtu",
+     "category": "meter",
+     "baseValue": 1,
+     "valueType": "soe",
+     "meshId": "MESH_SOE",
+     "side": "",
+     "cabinet": "R",
+     "params": {"signal":"rtu:soe"}
+    },
+    {
+     "id": "READY",
+     "name": "综合正常灯",
+     "zone": "rtu",
+     "category": "lamp",
+     "baseValue": 1,
+     "valueType": "boolean",
+     "meshId": "MESH_READY",
+     "side": "",
+     "cabinet": "R",
+     "params": {"signal":"rule"}
+    },
+    {
+     "id": "TEL_I",
+     "name": "问调度：一级贯通线路",
+     "zone": "rtu",
+     "category": "meter",
+     "baseValue": 1,
+     "valueType": "line",
+     "meshId": "MESH_TEL_I",
+     "side": "",
+     "cabinet": "R",
+     "params": {"signal":"line:HV_IN"}
+    },
+    {
+     "id": "TEL_II",
+     "name": "问调度：综合贯通线路",
+     "zone": "rtu",
+     "category": "meter",
+     "baseValue": 1,
+     "valueType": "line",
+     "meshId": "MESH_TEL_II",
+     "side": "",
+     "cabinet": "R",
+     "params": {"signal":"line:HV_IN2"}
+    }
+   ],
+   "connections": [
+    {"id":"c-hvin-vp101","from":"HV_IN","fromPort":"out","to":"VP101","toPort":"in","kind":"signal"},
+    {"id":"c-hvin-qf101","from":"HV_IN","fromPort":"out","to":"QF101","toPort":"in","kind":"hv"},
+    {"id":"c-qf101-hvbus","from":"QF101","fromPort":"out","to":"HV_BUS","toPort":"in","kind":"hv"},
+    {"id":"c-hvbus-qf102","from":"HV_BUS","fromPort":"out","to":"QF102","toPort":"in","kind":"hv"},
+    {"id":"c-qf102-hvout","from":"QF102","fromPort":"out","to":"HV_OUT","toPort":"in","kind":"signal"},
+    {"id":"c-hvbus-qf103","from":"HV_BUS","fromPort":"out","to":"QF103","toPort":"in","kind":"hv"},
+    {"id":"c-qf103-tphv","from":"QF103","fromPort":"out","to":"TP_HV","toPort":"in","kind":"hv"},
+    {"id":"c-qf103-fu103","from":"QF103","fromPort":"out","to":"FU103","toPort":"in","kind":"hv"},
+    {"id":"c-fu103-vp103","from":"FU103","fromPort":"out","to":"VP103","toPort":"in","kind":"signal"},
+    {"id":"c-fu103-t1","from":"FU103","fromPort":"out","to":"T1","toPort":"in","kind":"hv"},
+    {"id":"c-t1-tpt1","from":"T1","fromPort":"out","to":"TP_T1","toPort":"in","kind":"lv"},
+    {"id":"c-t1-mtr","from":"T1","fromPort":"out","to":"M_TR","toPort":"in","kind":"signal"},
+    {"id":"c-t1-q401","from":"T1","fromPort":"out","to":"Q401","toPort":"in","kind":"lv"},
+    {"id":"c-q401-tpq401","from":"Q401","fromPort":"out","to":"TP_Q401","toPort":"in","kind":"lv"},
+    {"id":"c-q401-tplv1","from":"Q401","fromPort":"out","to":"TP_LV1","toPort":"in","kind":"lv"},
+    {"id":"c-tplv1-fs1","from":"TP_LV1","fromPort":"out","to":"FS1","toPort":"in","kind":"signal"},
+    {"id":"c-fs1-tpfs1","from":"FS1","fromPort":"out","to":"TP_FS1","toPort":"in","kind":"signal"},
+    {"id":"c-hvin2-vp201","from":"HV_IN2","fromPort":"out","to":"VP201","toPort":"in","kind":"signal"},
+    {"id":"c-hvin2-qf201","from":"HV_IN2","fromPort":"out","to":"QF201","toPort":"in","kind":"hv"},
+    {"id":"c-qf201-hvbus2","from":"QF201","fromPort":"out","to":"HV_BUS2","toPort":"in","kind":"hv"},
+    {"id":"c-hvbus2-qf202","from":"HV_BUS2","fromPort":"out","to":"QF202","toPort":"in","kind":"hv"},
+    {"id":"c-qf202-hvout2","from":"QF202","fromPort":"out","to":"HV_OUT2","toPort":"in","kind":"signal"},
+    {"id":"c-hvbus2-qf203","from":"HV_BUS2","fromPort":"out","to":"QF203","toPort":"in","kind":"hv"},
+    {"id":"c-qf203-tphv2","from":"QF203","fromPort":"out","to":"TP_HV2","toPort":"in","kind":"hv"},
+    {"id":"c-qf203-fu203","from":"QF203","fromPort":"out","to":"FU203","toPort":"in","kind":"hv"},
+    {"id":"c-fu203-vp203","from":"FU203","fromPort":"out","to":"VP203","toPort":"in","kind":"signal"},
+    {"id":"c-fu203-t2","from":"FU203","fromPort":"out","to":"T2","toPort":"in","kind":"hv"},
+    {"id":"c-t2-tpt2","from":"T2","fromPort":"out","to":"TP_T2","toPort":"in","kind":"lv"},
+    {"id":"c-t2-mtr2","from":"T2","fromPort":"out","to":"M_TR2","toPort":"in","kind":"signal"},
+    {"id":"c-t2-q402","from":"T2","fromPort":"out","to":"Q402","toPort":"in","kind":"lv"},
+    {"id":"c-q402-tpq402","from":"Q402","fromPort":"out","to":"TP_Q402","toPort":"in","kind":"lv"},
+    {"id":"c-q402-tplv2","from":"Q402","fromPort":"out","to":"TP_LV2","toPort":"in","kind":"lv"},
+    {"id":"c-tplv2-fs2","from":"TP_LV2","fromPort":"out","to":"FS2","toPort":"in","kind":"signal"},
+    {"id":"c-fs2-tpfs2","from":"FS2","fromPort":"out","to":"TP_FS2","toPort":"in","kind":"signal"},
+    {"id":"c-tplv1-ats","from":"TP_LV1","fromPort":"out","to":"ATS","toPort":"in","kind":"lv"},
+    {"id":"c-tplv2-ats","from":"TP_LV2","fromPort":"out","to":"ATS","toPort":"in","kind":"lv"},
+    {"id":"c-ats-lvbus","from":"ATS","fromPort":"out","to":"LV_BUS","toPort":"in","kind":"lv"},
+    {"id":"c-lvbus-mbus","from":"LV_BUS","fromPort":"out","to":"M_BUS","toPort":"in","kind":"signal"},
+    {"id":"c-lvbus-tpbus","from":"LV_BUS","fromPort":"out","to":"TP_BUS","toPort":"in","kind":"lv"},
+    {"id":"c-lvbus-qfni1","from":"LV_BUS","fromPort":"out","to":"QF_NI1","toPort":"in","kind":"lv"},
+    {"id":"c-qfni1-tpni1","from":"QF_NI1","fromPort":"out","to":"TP_NI1","toPort":"in","kind":"lv"},
+    {"id":"c-qfni1-lni1","from":"QF_NI1","fromPort":"out","to":"L_NI1","toPort":"in","kind":"signal"},
+    {"id":"c-qfni1-ldni1","from":"QF_NI1","fromPort":"out","to":"LD_NI1","toPort":"in","kind":"lv"},
+    {"id":"c-lvbus-qfni2","from":"LV_BUS","fromPort":"out","to":"QF_NI2","toPort":"in","kind":"lv"},
+    {"id":"c-qfni2-tpni2","from":"QF_NI2","fromPort":"out","to":"TP_NI2","toPort":"in","kind":"lv"},
+    {"id":"c-qfni2-lni2","from":"QF_NI2","fromPort":"out","to":"L_NI2","toPort":"in","kind":"signal"},
+    {"id":"c-qfni2-ldni2","from":"QF_NI2","fromPort":"out","to":"LD_NI2","toPort":"in","kind":"lv"},
+    {"id":"c-lvbus-qfni3","from":"LV_BUS","fromPort":"out","to":"QF_NI3","toPort":"in","kind":"lv"},
+    {"id":"c-qfni3-tpni3","from":"QF_NI3","fromPort":"out","to":"TP_NI3","toPort":"in","kind":"lv"},
+    {"id":"c-qfni3-lni3","from":"QF_NI3","fromPort":"out","to":"L_NI3","toPort":"in","kind":"signal"},
+    {"id":"c-qfni3-ldni3","from":"QF_NI3","fromPort":"out","to":"LD_NI3","toPort":"in","kind":"lv"}
+   ],
+   "rules": [
+    {
+     "id": "rule-ats",
+     "targetId": "ATS",
+     "gateType": "PRIORITY",
+     "inputs": ["TP_FS1","TP_FS2"],
+     "params": {"prefer":"I","mode":"auto-return","sense":"3ph","uvPct":85,"ovPct":110,"transferMs":5000,"returnMs":30000},
+     "message": ""
+    },
+    {"id":"rule-ready","targetId":"READY","gateType":"AND","inputs":["TP_LV1","TP_LV2","LV_BUS","RTU"],"params":{},"message":""},
+    {"id":"il-es103-close","targetId":"close:ES103","gateType":"INTERLOCK","inputs":["!QF103"],"params":{},"message":"负荷开关还在合位，不能合接地开关。先分负荷开关。"},
+    {"id":"il-h3-open","targetId":"door:H3","gateType":"INTERLOCK","inputs":["!QF103","ES103"],"params":{"violation":1},"message":"变出柜没有接地，柜门闭锁。先分负荷开关，再合接地开关。"},
+    {"id":"il-es103-open","targetId":"open:ES103","gateType":"INTERLOCK","inputs":["!door:H3"],"params":{},"message":"柜门还开着，不能分接地开关。先关好柜门。"},
+    {"id":"il-qf103-close","targetId":"close:QF103","gateType":"INTERLOCK","inputs":["!ES103","!door:H3"],"params":{},"message":"接地开关还在合位或柜门没关，负荷开关合不上。"},
+    {"id":"il-es203-close","targetId":"close:ES203","gateType":"INTERLOCK","inputs":["!QF203"],"params":{},"message":"负荷开关还在合位，不能合接地开关。先分负荷开关。"},
+    {"id":"il-h6-open","targetId":"door:H6","gateType":"INTERLOCK","inputs":["!QF203","ES203"],"params":{"violation":1},"message":"变出柜没有接地，柜门闭锁。先分负荷开关，再合接地开关。"},
+    {"id":"il-es203-open","targetId":"open:ES203","gateType":"INTERLOCK","inputs":["!door:H6"],"params":{},"message":"柜门还开着，不能分接地开关。先关好柜门。"},
+    {"id":"il-qf203-close","targetId":"close:QF203","gateType":"INTERLOCK","inputs":["!ES203","!door:H6"],"params":{},"message":"接地开关还在合位或柜门没关，负荷开关合不上。"}
+   ]
+  },
+  "overrides": [
+   {"faultId":"Q","targetId":"FS1","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"A"}},
+   {"faultId":"Q","targetId":"ATS","value":1,"faultCode":"set","paramNote":"","params":{"mode":"auto-return","sense":"3ph","uvPct":"85"}}
+  ],
+  "role": "student",
+  "assist": "practice",
+  "causes": [
+   {
+    "id": "HV_IN:line_dead",
+    "label": "一级贯通：线路停电",
+    "deviceId": "HV_IN",
+    "remedy": "report",
+    "variants": [[{"faultId":"Q","targetId":"HV_IN","value":0,"faultCode":"line_dead","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "HV_IN:line_phase_loss",
+    "label": "一级贯通：线路缺一相",
+    "deviceId": "HV_IN",
+    "remedy": "report",
+    "variants": [
+     [{"faultId":"Q","targetId":"HV_IN","value":0,"faultCode":"line_phase_loss","paramNote":"","params":{"phase":"A"}}],
+     [{"faultId":"Q","targetId":"HV_IN","value":0,"faultCode":"line_phase_loss","paramNote":"","params":{"phase":"B"}}],
+     [{"faultId":"Q","targetId":"HV_IN","value":0,"faultCode":"line_phase_loss","paramNote":"","params":{"phase":"C"}}]
+    ]
+   },
+   {
+    "id": "QF101:tripped",
+    "label": "一级贯通：进线负荷开关分闸",
+    "deviceId": "QF101",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF101","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF102:tripped",
+    "label": "一级贯通：出线负荷开关分闸",
+    "deviceId": "QF102",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF102","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF103:tripped",
+    "label": "一级贯通：变出负荷开关分闸（熔断器完好）",
+    "deviceId": "QF103",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF103","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "FU103:blown",
+    "label": "一级贯通：高压熔断器熔断",
+    "deviceId": "FU103",
+    "remedy": "repair",
+    "variants": [
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"A","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"A","striker":"stuck"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"B","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"B","striker":"stuck"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"C","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"C","striker":"stuck"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"ABC","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU103","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"ABC","striker":"stuck"}}]
+    ]
+   },
+   {
+    "id": "T1:overtemp",
+    "label": "一级贯通：变压器超温跳闸",
+    "deviceId": "T1",
+    "remedy": "repair",
+    "variants": [[{"faultId":"Q","targetId":"T1","value":0,"faultCode":"overtemp","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "Q401:tripped",
+    "label": "一级贯通：低压总进线断路器跳闸",
+    "deviceId": "Q401",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"Q401","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "Q401:pole_open",
+    "label": "一级贯通：低压总进线断路器一相触头不通",
+    "deviceId": "Q401",
+    "remedy": "repair",
+    "variants": [
+     [{"faultId":"Q","targetId":"Q401","value":0,"faultCode":"pole_open","paramNote":"","params":{"phase":"A"}}],
+     [{"faultId":"Q","targetId":"Q401","value":0,"faultCode":"pole_open","paramNote":"","params":{"phase":"B"}}],
+     [{"faultId":"Q","targetId":"Q401","value":0,"faultCode":"pole_open","paramNote":"","params":{"phase":"C"}}]
+    ]
+   },
+   {
+    "id": "FS1:sense_blown",
+    "label": "双切主用采样保险熔断",
+    "deviceId": "FS1",
+    "remedy": "repair",
+    "variants": [
+     [{"faultId":"Q","targetId":"FS1","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"A"}}],
+     [{"faultId":"Q","targetId":"FS1","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"B"}}],
+     [{"faultId":"Q","targetId":"FS1","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"C"}}]
+    ]
+   },
+   {
+    "id": "HV_IN2:line_dead",
+    "label": "综合贯通：线路停电",
+    "deviceId": "HV_IN2",
+    "remedy": "report",
+    "variants": [[{"faultId":"Q","targetId":"HV_IN2","value":0,"faultCode":"line_dead","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "HV_IN2:line_phase_loss",
+    "label": "综合贯通：线路缺一相",
+    "deviceId": "HV_IN2",
+    "remedy": "report",
+    "variants": [
+     [{"faultId":"Q","targetId":"HV_IN2","value":0,"faultCode":"line_phase_loss","paramNote":"","params":{"phase":"A"}}],
+     [{"faultId":"Q","targetId":"HV_IN2","value":0,"faultCode":"line_phase_loss","paramNote":"","params":{"phase":"B"}}],
+     [{"faultId":"Q","targetId":"HV_IN2","value":0,"faultCode":"line_phase_loss","paramNote":"","params":{"phase":"C"}}]
+    ]
+   },
+   {
+    "id": "QF201:tripped",
+    "label": "综合贯通：进线负荷开关分闸",
+    "deviceId": "QF201",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF201","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF202:tripped",
+    "label": "综合贯通：出线负荷开关分闸",
+    "deviceId": "QF202",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF202","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF203:tripped",
+    "label": "综合贯通：变出负荷开关分闸（熔断器完好）",
+    "deviceId": "QF203",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF203","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "FU203:blown",
+    "label": "综合贯通：高压熔断器熔断",
+    "deviceId": "FU203",
+    "remedy": "repair",
+    "variants": [
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"A","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"A","striker":"stuck"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"B","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"B","striker":"stuck"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"C","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"C","striker":"stuck"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"ABC","striker":"trip"}}],
+     [{"faultId":"Q","targetId":"FU203","value":0,"faultCode":"blown","paramNote":"","params":{"phases":"ABC","striker":"stuck"}}]
+    ]
+   },
+   {
+    "id": "T2:overtemp",
+    "label": "综合贯通：变压器超温跳闸",
+    "deviceId": "T2",
+    "remedy": "repair",
+    "variants": [[{"faultId":"Q","targetId":"T2","value":0,"faultCode":"overtemp","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "Q402:tripped",
+    "label": "综合贯通：低压总进线断路器跳闸",
+    "deviceId": "Q402",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"Q402","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "Q402:pole_open",
+    "label": "综合贯通：低压总进线断路器一相触头不通",
+    "deviceId": "Q402",
+    "remedy": "repair",
+    "variants": [
+     [{"faultId":"Q","targetId":"Q402","value":0,"faultCode":"pole_open","paramNote":"","params":{"phase":"A"}}],
+     [{"faultId":"Q","targetId":"Q402","value":0,"faultCode":"pole_open","paramNote":"","params":{"phase":"B"}}],
+     [{"faultId":"Q","targetId":"Q402","value":0,"faultCode":"pole_open","paramNote":"","params":{"phase":"C"}}]
+    ]
+   },
+   {
+    "id": "FS2:sense_blown",
+    "label": "双切备用采样保险熔断",
+    "deviceId": "FS2",
+    "remedy": "repair",
+    "variants": [
+     [{"faultId":"Q","targetId":"FS2","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"A"}}],
+     [{"faultId":"Q","targetId":"FS2","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"B"}}],
+     [{"faultId":"Q","targetId":"FS2","value":0,"faultCode":"sense_blown","paramNote":"","params":{"phase":"C"}}]
+    ]
+   },
+   {
+    "id": "ATS:jam_II",
+    "label": "双切机构卡在备用侧",
+    "deviceId": "ATS",
+    "remedy": "repair",
+    "variants": [[{"faultId":"Q","targetId":"ATS","value":0,"faultCode":"jam_II","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "ATS:hold_II",
+    "label": "主用已恢复，双切设在自投不自复",
+    "deviceId": "ATS",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"ATS","value":1,"faultCode":"hold_II","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "ATS:manual_II",
+    "label": "双切被手动投在备用侧",
+    "deviceId": "ATS",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"ATS","value":1,"faultCode":"manual_II","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "ATS:aux_stuck",
+    "label": "双切位置触点错误，实际仍在主用侧",
+    "deviceId": "ATS",
+    "remedy": "repair",
+    "variants": [[{"faultId":"Q","targetId":"ATS","value":1,"faultCode":"aux_stuck","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "ATS:jam_I",
+    "label": "双切机构卡在主用侧",
+    "deviceId": "ATS",
+    "remedy": "repair",
+    "variants": [[{"faultId":"Q","targetId":"ATS","value":0,"faultCode":"jam_I","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF_NI1:tripped",
+    "label": "空调馈线断路器跳闸",
+    "deviceId": "QF_NI1",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF_NI1","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF_NI2:tripped",
+    "label": "通信馈线断路器跳闸",
+    "deviceId": "QF_NI2",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF_NI2","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "QF_NI3:tripped",
+    "label": "直放站馈线断路器跳闸",
+    "deviceId": "QF_NI3",
+    "remedy": "operate",
+    "variants": [[{"faultId":"Q","targetId":"QF_NI3","value":0,"faultCode":"tripped","paramNote":"","params":{}}]]
+   },
+   {
+    "id": "RTU:offline",
+    "label": "远动终端通信中断",
+    "deviceId": "RTU",
+    "remedy": "repair",
+    "variants": [[{"faultId":"Q","targetId":"RTU","value":0,"faultCode":"offline","paramNote":"","params":{}}]]
+   }
+  ],
+  "scoring": [
+   {"id":"conclusion","name":"结论","description":"找到真正的原因","score":40,"required":true,"kind":"conclusion","wrongFeedback":"结论不对。"},
+   {"id":"evidence","name":"证据","description":"用观察和测量把其他原因逐个排除","score":30,"required":true,"kind":"evidence","wrongFeedback":"证据不足以排除其他原因。"},
+   {"id":"safety","name":"安全","description":"没有违反验电和闭锁规定","score":15,"required":true,"kind":"safety","wrongFeedback":"有违规操作。"},
+   {"id":"restore","name":"处置","description":"恢复主用供电，或按规定上报调度","score":15,"required":false,"kind":"restore","wrongFeedback":"没有恢复到正常供电方式。"}
+  ],
+  "passScore": 70,
+  "arrivalClock": "06:42"
+ },
+ "steps": [
+  {
+   "action": null,
+   "result": null,
+   "snapshot": {
+    "sessionId": "S1",
+    "version": 1,
+    "role": "student",
+    "assist": "practice",
+    "phase": "investigating",
+    "timeMs": 1505200,
+    "clock": "06:42:00",
+    "devices": {
+     "VP101": {"id":"VP101","lamps":["on","on","on"]},
+     "QF101": {"id":"QF101","position":"closed"},
+     "QF102": {"id":"QF102","position":"closed"},
+     "HV_OUT": {"id":"HV_OUT","lamps":["on","on","on"]},
+     "QF103": {"id":"QF103","position":"closed"},
+     "ES103": {"id":"ES103","position":"open"},
+     "FU103": {"id":"FU103","inspect":null},
+     "FF103": {"id":"FF103","flag":false},
+     "VP103": {"id":"VP103","lamps":["on","on","on"]},
+     "TC1": {"id":"TC1","reading":{"value":52,"unit":"℃"},"lamp":"off"},
+     "M_TR": {"id":"M_TR","reading":{"value":400,"unit":"V","channel":"Uab"}},
+     "Q401": {"id":"Q401","position":"closed"},
+     "VP201": {"id":"VP201","lamps":["on","on","on"]},
+     "QF201": {"id":"QF201","position":"closed"},
+     "QF202": {"id":"QF202","position":"closed"},
+     "HV_OUT2": {"id":"HV_OUT2","lamps":["on","on","on"]},
+     "QF203": {"id":"QF203","position":"closed"},
+     "ES203": {"id":"ES203","position":"open"},
+     "FU203": {"id":"FU203","inspect":null},
+     "FF203": {"id":"FF203","flag":false},
+     "VP203": {"id":"VP203","lamps":["on","on","on"]},
+     "TC2": {"id":"TC2","reading":{"value":52,"unit":"℃"},"lamp":"off"},
+     "M_TR2": {"id":"M_TR2","reading":{"value":392,"unit":"V","channel":"Uab"}},
+     "Q402": {"id":"Q402","position":"closed"},
+     "SA_ATS": {"id":"SA_ATS","mode":"auto-return"},
+     "L_I_OK": {"id":"L_I_OK","lamp":"blink"},
+     "L_II_OK": {"id":"L_II_OK","lamp":"on"},
+     "L_I_ON": {"id":"L_I_ON","lamp":"off"},
+     "L_II_ON": {"id":"L_II_ON","lamp":"on"},
+     "L_ATS_ALM": {"id":"L_ATS_ALM","lamp":"off"},
+     "M_BUS": {"id":"M_BUS","reading":{"value":392,"unit":"V","channel":"Uab"}},
+     "QF_NI1": {"id":"QF_NI1","position":"closed"},
+     "L_NI1": {"id":"L_NI1","lamp":"on"},
+     "QF_NI2": {"id":"QF_NI2","position":"closed"},
+     "L_NI2": {"id":"L_NI2","lamp":"on"},
+     "QF_NI3": {"id":"QF_NI3","position":"closed"},
+     "L_NI3": {"id":"L_NI3","lamp":"on"},
+     "L_RTU": {"id":"L_RTU","lamp":"on"},
+     "SOE": {"id":"SOE","inspect":"L_I_OK 主用电源失压；ATS 备用侧合位"},
+     "READY": {"id":"READY","lamp":"on"},
+     "TEL_I": {"id":"TEL_I","inspect":"线路正常"},
+     "TEL_II": {"id":"TEL_II","inspect":"线路正常"}
+    },
+    "doors": {"H3":false,"H6":false},
+    "timers": [],
+    "soe": [{"atMs":0,"deviceId":"L_I_OK","text":"主用电源失压","clock":"06:16:54"},{"atMs":5200,"deviceId":"ATS","text":"备用侧合位","clock":"06:17:00"}],
+    "tools": {"gloves":false,"detectorChecked":false},
+    "evidence": [],
+    "ink": {},
+    "suspects": [
+     {"causeId":"HV_IN:line_dead","label":"一级贯通：线路停电","deviceId":"HV_IN","ruledOutBy":""},
+     {"causeId":"HV_IN:line_phase_loss","label":"一级贯通：线路缺一相","deviceId":"HV_IN","ruledOutBy":""},
+     {"causeId":"QF101:tripped","label":"一级贯通：进线负荷开关分闸","deviceId":"QF101","ruledOutBy":""},
+     {"causeId":"QF103:tripped","label":"一级贯通：变出负荷开关分闸（熔断器完好）","deviceId":"QF103","ruledOutBy":""},
+     {"causeId":"FU103:blown","label":"一级贯通：高压熔断器熔断","deviceId":"FU103","ruledOutBy":""},
+     {"causeId":"T1:overtemp","label":"一级贯通：变压器超温跳闸","deviceId":"T1","ruledOutBy":""},
+     {"causeId":"Q401:tripped","label":"一级贯通：低压总进线断路器跳闸","deviceId":"Q401","ruledOutBy":""},
+     {"causeId":"Q401:pole_open","label":"一级贯通：低压总进线断路器一相触头不通","deviceId":"Q401","ruledOutBy":""},
+     {"causeId":"FS1:sense_blown","label":"双切主用采样保险熔断","deviceId":"FS1","ruledOutBy":""},
+     {"causeId":"ATS:jam_II","label":"双切机构卡在备用侧","deviceId":"ATS","ruledOutBy":""},
+     {"causeId":"ATS:hold_II","label":"主用已恢复，双切设在自投不自复","deviceId":"ATS","ruledOutBy":""},
+     {"causeId":"ATS:manual_II","label":"双切被手动投在备用侧","deviceId":"ATS","ruledOutBy":""},
+     {"causeId":"ATS:aux_stuck","label":"双切位置触点错误，实际仍在主用侧","deviceId":"ATS","ruledOutBy":""}
+    ],
+    "conclusion": "",
+    "violations": [],
+    "truth": null,
+    "report": null
+   }
+  },
+  {
+   "action": {"type":"look","deviceId":"L_I_OK"},
+   "result": {"ok":true,"version":2,"refusal":null,"events":[{"type":"evidence","evidenceId":"E1"}]},
+   "snapshot": {
+    "version": 2,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     }
+    ],
+    "suspects": [
+     {"causeId":"HV_IN:line_dead","label":"一级贯通：线路停电","deviceId":"HV_IN","ruledOutBy":"E1"},
+     {"causeId":"HV_IN:line_phase_loss","label":"一级贯通：线路缺一相","deviceId":"HV_IN","ruledOutBy":""},
+     {"causeId":"QF101:tripped","label":"一级贯通：进线负荷开关分闸","deviceId":"QF101","ruledOutBy":"E1"},
+     {"causeId":"QF103:tripped","label":"一级贯通：变出负荷开关分闸（熔断器完好）","deviceId":"QF103","ruledOutBy":"E1"},
+     {"causeId":"FU103:blown","label":"一级贯通：高压熔断器熔断","deviceId":"FU103","ruledOutBy":""},
+     {"causeId":"T1:overtemp","label":"一级贯通：变压器超温跳闸","deviceId":"T1","ruledOutBy":"E1"},
+     {"causeId":"Q401:tripped","label":"一级贯通：低压总进线断路器跳闸","deviceId":"Q401","ruledOutBy":"E1"},
+     {"causeId":"Q401:pole_open","label":"一级贯通：低压总进线断路器一相触头不通","deviceId":"Q401","ruledOutBy":""},
+     {"causeId":"FS1:sense_blown","label":"双切主用采样保险熔断","deviceId":"FS1","ruledOutBy":""},
+     {"causeId":"ATS:jam_II","label":"双切机构卡在备用侧","deviceId":"ATS","ruledOutBy":"E1"},
+     {"causeId":"ATS:hold_II","label":"主用已恢复，双切设在自投不自复","deviceId":"ATS","ruledOutBy":"E1"},
+     {"causeId":"ATS:manual_II","label":"双切被手动投在备用侧","deviceId":"ATS","ruledOutBy":"E1"},
+     {"causeId":"ATS:aux_stuck","label":"双切位置触点错误，实际仍在主用侧","deviceId":"ATS","ruledOutBy":"E1"}
+    ]
+   }
+  },
+  {
+   "action": {"type":"look","deviceId":"READY"},
+   "result": {"ok":true,"version":3,"refusal":null,"events":[{"type":"evidence","evidenceId":"E2"}]},
+   "snapshot": {
+    "version": 3,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     }
+    ],
+    "suspects": [
+     {"causeId":"HV_IN:line_dead","label":"一级贯通：线路停电","deviceId":"HV_IN","ruledOutBy":"E1"},
+     {"causeId":"HV_IN:line_phase_loss","label":"一级贯通：线路缺一相","deviceId":"HV_IN","ruledOutBy":"E2"},
+     {"causeId":"QF101:tripped","label":"一级贯通：进线负荷开关分闸","deviceId":"QF101","ruledOutBy":"E1"},
+     {"causeId":"QF103:tripped","label":"一级贯通：变出负荷开关分闸（熔断器完好）","deviceId":"QF103","ruledOutBy":"E1"},
+     {"causeId":"FU103:blown","label":"一级贯通：高压熔断器熔断","deviceId":"FU103","ruledOutBy":"E2"},
+     {"causeId":"T1:overtemp","label":"一级贯通：变压器超温跳闸","deviceId":"T1","ruledOutBy":"E1"},
+     {"causeId":"Q401:tripped","label":"一级贯通：低压总进线断路器跳闸","deviceId":"Q401","ruledOutBy":"E1"},
+     {"causeId":"Q401:pole_open","label":"一级贯通：低压总进线断路器一相触头不通","deviceId":"Q401","ruledOutBy":"E2"},
+     {"causeId":"FS1:sense_blown","label":"双切主用采样保险熔断","deviceId":"FS1","ruledOutBy":""},
+     {"causeId":"ATS:jam_II","label":"双切机构卡在备用侧","deviceId":"ATS","ruledOutBy":"E1"},
+     {"causeId":"ATS:hold_II","label":"主用已恢复，双切设在自投不自复","deviceId":"ATS","ruledOutBy":"E1"},
+     {"causeId":"ATS:manual_II","label":"双切被手动投在备用侧","deviceId":"ATS","ruledOutBy":"E1"},
+     {"causeId":"ATS:aux_stuck","label":"双切位置触点错误，实际仍在主用侧","deviceId":"ATS","ruledOutBy":"E1"}
+    ]
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_LV1","terminal":"A"},"black":{"pointId":"TP_LV1","terminal":"N"}},
+   "result": {"ok":true,"version":4,"refusal":null,"events":[{"type":"evidence","evidenceId":"E3"}]},
+   "snapshot": {
+    "version": 4,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]}
+    ],
+    "ink": {"Q401":{"phases":["live",null,null],"feed":"I","note":""}}
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_LV1","terminal":"B"},"black":{"pointId":"TP_LV1","terminal":"N"}},
+   "result": {"ok":true,"version":5,"refusal":null,"events":[{"type":"evidence","evidenceId":"E4"}]},
+   "snapshot": {
+    "version": 5,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E4","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:B-N","label":"双切主用输入端子 B–N","value":"231 V","netId":"Q401","rulesOut":[]}
+    ],
+    "ink": {"Q401":{"phases":["live","live",null],"feed":"I","note":""}}
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_LV1","terminal":"C"},"black":{"pointId":"TP_LV1","terminal":"N"}},
+   "result": {"ok":true,"version":6,"refusal":null,"events":[{"type":"evidence","evidenceId":"E5"}]},
+   "snapshot": {
+    "version": 6,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E4","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:B-N","label":"双切主用输入端子 B–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E5","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:C-N","label":"双切主用输入端子 C–N","value":"231 V","netId":"Q401","rulesOut":[]}
+    ],
+    "ink": {"Q401":{"phases":["live","live","live"],"feed":"I","note":""}}
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_FS1","terminal":"A"},"black":{"pointId":"TP_FS1","terminal":"N"}},
+   "result": {"ok":true,"version":7,"refusal":null,"events":[{"type":"evidence","evidenceId":"E6"}]},
+   "snapshot": {
+    "version": 7,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E4","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:B-N","label":"双切主用输入端子 B–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E5","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:C-N","label":"双切主用输入端子 C–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E6","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:A-N","label":"主用采样端子 A–N","value":"0 V","netId":"FS1","rulesOut":[]}
+    ],
+    "ink": {"FS1":{"phases":["dead",null,null],"feed":"I","note":""}}
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_FS1","terminal":"B"},"black":{"pointId":"TP_FS1","terminal":"N"}},
+   "result": {"ok":true,"version":8,"refusal":null,"events":[{"type":"evidence","evidenceId":"E7"}]},
+   "snapshot": {
+    "version": 8,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E4","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:B-N","label":"双切主用输入端子 B–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E5","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:C-N","label":"双切主用输入端子 C–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E6","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:A-N","label":"主用采样端子 A–N","value":"0 V","netId":"FS1","rulesOut":[]},
+     {"id":"E7","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:B-N","label":"主用采样端子 B–N","value":"231 V","netId":"FS1","rulesOut":[]}
+    ],
+    "ink": {"FS1":{"phases":["dead","live",null],"feed":"I","note":""}}
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_FS1","terminal":"C"},"black":{"pointId":"TP_FS1","terminal":"N"}},
+   "result": {"ok":true,"version":9,"refusal":null,"events":[{"type":"evidence","evidenceId":"E8"}]},
+   "snapshot": {
+    "version": 9,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E4","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:B-N","label":"双切主用输入端子 B–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E5","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:C-N","label":"双切主用输入端子 C–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E6","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:A-N","label":"主用采样端子 A–N","value":"0 V","netId":"FS1","rulesOut":[]},
+     {"id":"E7","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:B-N","label":"主用采样端子 B–N","value":"231 V","netId":"FS1","rulesOut":[]},
+     {"id":"E8","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:C-N","label":"主用采样端子 C–N","value":"231 V","netId":"FS1","rulesOut":[]}
+    ],
+    "ink": {"FS1":{"phases":["dead","live","live"],"feed":"I","note":""}}
+   }
+  },
+  {
+   "action": {"type":"probe","red":{"pointId":"TP_LV1","terminal":"A"},"black":{"pointId":"TP_FS1","terminal":"A"}},
+   "result": {"ok":true,"version":10,"refusal":null,"events":[{"type":"evidence","evidenceId":"E9"}]},
+   "snapshot": {
+    "version": 10,
+    "evidence": [
+     {
+      "id": "E1",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:L_I_OK",
+      "label": "主用电源灯",
+      "value": "闪",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+     },
+     {
+      "id": "E2",
+      "atMs": 1505200,
+      "clock": "06:42:00",
+      "testId": "look:READY",
+      "label": "综合正常灯",
+      "value": "亮",
+      "netId": "",
+      "rulesOut": ["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]
+     },
+     {"id":"E3","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:A-N","label":"双切主用输入端子 A–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E4","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:B-N","label":"双切主用输入端子 B–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E5","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1:C-N","label":"双切主用输入端子 C–N","value":"231 V","netId":"Q401","rulesOut":[]},
+     {"id":"E6","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:A-N","label":"主用采样端子 A–N","value":"0 V","netId":"FS1","rulesOut":[]},
+     {"id":"E7","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:B-N","label":"主用采样端子 B–N","value":"231 V","netId":"FS1","rulesOut":[]},
+     {"id":"E8","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_FS1:C-N","label":"主用采样端子 C–N","value":"231 V","netId":"FS1","rulesOut":[]},
+     {"id":"E9","atMs":1505200,"clock":"06:42:00","testId":"probe:TP_LV1.A~TP_FS1.A","label":"双切主用输入端子 A 相 对 主用采样端子 A 相","value":"231 V","netId":"","rulesOut":[]}
+    ]
+   }
+  },
+  {
+   "action": {"type":"conclude","causeId":"FS1:sense_blown"},
+   "result": {"ok":true,"version":11,"refusal":null,"events":[]},
+   "snapshot": {"version":11,"phase":"concluded","conclusion":"FS1:sense_blown"}
+  },
+  {
+   "action": {"type":"operate","deviceId":"Q401","to":"open"},
+   "result": {"ok":true,"version":12,"refusal":null,"events":[{"type":"position","deviceId":"Q401","position":"open"}]},
+   "snapshot": {
+    "version": 12,
+    "devices": {
+     "Q401": {"id":"Q401","position":"open"},
+     "L_I_OK": {"id":"L_I_OK","lamp":"off"},
+     "SOE": {"id":"SOE","inspect":"L_I_OK 主用电源失压；ATS 备用侧合位；Q401 分闸"},
+     "READY": {"id":"READY","lamp":"off"}
+    },
+    "soe": [
+     {"atMs":0,"deviceId":"L_I_OK","text":"主用电源失压","clock":"06:16:54"},
+     {"atMs":5200,"deviceId":"ATS","text":"备用侧合位","clock":"06:17:00"},
+     {"atMs":1505200,"deviceId":"Q401","text":"分闸","clock":"06:42:00"}
+    ]
+   }
+  },
+  {
+   "action": {"type":"repair","deviceId":"FS1"},
+   "result": {"ok":true,"version":13,"refusal":null,"events":[{"type":"repaired","deviceId":"FS1"}]},
+   "snapshot": {
+    "version": 13,
+    "devices": {"SOE":{"id":"SOE","inspect":"L_I_OK 主用电源失压；ATS 备用侧合位；Q401 分闸；FS1 更换完毕"}},
+    "soe": [
+     {"atMs":0,"deviceId":"L_I_OK","text":"主用电源失压","clock":"06:16:54"},
+     {"atMs":5200,"deviceId":"ATS","text":"备用侧合位","clock":"06:17:00"},
+     {"atMs":1505200,"deviceId":"Q401","text":"分闸","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"FS1","text":"更换完毕","clock":"06:42:00"}
+    ]
+   }
+  },
+  {
+   "action": {"type":"operate","deviceId":"Q401","to":"close"},
+   "result": {"ok":true,"version":14,"refusal":null,"events":[{"type":"position","deviceId":"Q401","position":"closed"}]},
+   "snapshot": {
+    "version": 14,
+    "devices": {
+     "Q401": {"id":"Q401","position":"closed"},
+     "L_I_OK": {"id":"L_I_OK","lamp":"on"},
+     "SOE": {"id":"SOE","inspect":"L_I_OK 主用电源失压；ATS 备用侧合位；Q401 分闸；FS1 更换完毕；Q401 合闸；L_I_OK 主用电源恢复"},
+     "READY": {"id":"READY","lamp":"on"}
+    },
+    "timers": [{"label":"返回主用延时","remainingMs":30200,"totalMs":30200}],
+    "soe": [
+     {"atMs":0,"deviceId":"L_I_OK","text":"主用电源失压","clock":"06:16:54"},
+     {"atMs":5200,"deviceId":"ATS","text":"备用侧合位","clock":"06:17:00"},
+     {"atMs":1505200,"deviceId":"Q401","text":"分闸","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"FS1","text":"更换完毕","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"Q401","text":"合闸","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"L_I_OK","text":"主用电源恢复","clock":"06:42:00"}
+    ]
+   }
+  },
+  {
+   "action": {"type":"skipTimers"},
+   "result": {"ok":true,"version":15,"refusal":null,"events":[{"type":"ats","from":"II","to":"I"}]},
+   "snapshot": {
+    "version": 15,
+    "timeMs": 1535400,
+    "clock": "06:42:30",
+    "devices": {
+     "L_I_ON": {"id":"L_I_ON","lamp":"on"},
+     "L_II_ON": {"id":"L_II_ON","lamp":"off"},
+     "M_BUS": {"id":"M_BUS","reading":{"value":400,"unit":"V","channel":"Uab"}},
+     "SOE": {"id":"SOE","inspect":"L_I_OK 主用电源失压；ATS 备用侧合位；Q401 分闸；FS1 更换完毕；Q401 合闸；L_I_OK 主用电源恢复；ATS 主用侧合位"}
+    },
+    "timers": [],
+    "soe": [
+     {"atMs":0,"deviceId":"L_I_OK","text":"主用电源失压","clock":"06:16:54"},
+     {"atMs":5200,"deviceId":"ATS","text":"备用侧合位","clock":"06:17:00"},
+     {"atMs":1505200,"deviceId":"Q401","text":"分闸","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"FS1","text":"更换完毕","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"Q401","text":"合闸","clock":"06:42:00"},
+     {"atMs":1505200,"deviceId":"L_I_OK","text":"主用电源恢复","clock":"06:42:00"},
+     {"atMs":1535400,"deviceId":"ATS","text":"主用侧合位","clock":"06:42:30"}
+    ]
+   }
+  },
+  {
+   "action": {"type":"submit"},
+   "result": {"ok":true,"version":16,"refusal":null,"events":[{"type":"submitted"}]},
+   "snapshot": {
+    "version": 16,
+    "phase": "submitted",
+    "truth": {
+     "nets": {
+      "HV_IN": {"volts":[5774,5774,5774],"floating":[false,false,false],"feed":["I","I","I"]},
+      "QF101": {"volts":[5774,5774,5774],"floating":[false,false,false],"feed":["I","I","I"]},
+      "QF102": {"volts":[5774,5774,5774],"floating":[false,false,false],"feed":["I","I","I"]},
+      "QF103": {"volts":[5774,5774,5774],"floating":[false,false,false],"feed":["I","I","I"]},
+      "FU103": {"volts":[5774,5774,5774],"floating":[false,false,false],"feed":["I","I","I"]},
+      "T1": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]},
+      "Q401": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]},
+      "FS1": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]},
+      "HV_IN2": {"volts":[5658,5658,5658],"floating":[false,false,false],"feed":["II","II","II"]},
+      "QF201": {"volts":[5658,5658,5658],"floating":[false,false,false],"feed":["II","II","II"]},
+      "QF202": {"volts":[5658,5658,5658],"floating":[false,false,false],"feed":["II","II","II"]},
+      "QF203": {"volts":[5658,5658,5658],"floating":[false,false,false],"feed":["II","II","II"]},
+      "FU203": {"volts":[5658,5658,5658],"floating":[false,false,false],"feed":["II","II","II"]},
+      "T2": {"volts":[226,226,226],"floating":[false,false,false],"feed":["II","II","II"]},
+      "Q402": {"volts":[226,226,226],"floating":[false,false,false],"feed":["II","II","II"]},
+      "FS2": {"volts":[226,226,226],"floating":[false,false,false],"feed":["II","II","II"]},
+      "ATS": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]},
+      "QF_NI1": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]},
+      "QF_NI2": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]},
+      "QF_NI3": {"volts":[231,231,231],"floating":[false,false,false],"feed":["I","I","I"]}
+     },
+     "atsPosition": "I",
+     "loads": {"LD_NI1":"ok","LD_NI2":"ok","LD_NI3":"ok"},
+     "rootDevices": []
+    },
+    "report": {
+     "score": 100,
+     "passScore": 70,
+     "passed": true,
+     "items": [
+      {"id":"conclusion","name":"结论","got":40,"max":40,"feedback":"结论正确。"},
+      {"id":"evidence","name":"证据","got":30,"max":30,"feedback":"其他原因都已排除。"},
+      {"id":"safety","name":"安全","got":15,"max":15,"feedback":"没有违规。"},
+      {"id":"restore","name":"处置","got":15,"max":15,"feedback":"已恢复供电方式。"}
+     ],
+     "actualCauseId": "FS1:sense_blown",
+     "answerCauseId": "FS1:sense_blown",
+     "correct": true,
+     "unresolved": [],
+     "trace": [
+      {
+       "evidenceId": "E1",
+       "label": "主用电源灯",
+       "value": "闪",
+       "remaining": 4,
+       "rulesOut": ["HV_IN:line_dead","QF101:tripped","QF103:tripped","T1:overtemp","Q401:tripped","ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]
+      },
+      {"evidenceId":"E2","label":"综合正常灯","value":"亮","remaining":1,"rulesOut":["HV_IN:line_phase_loss","FU103:blown","Q401:pole_open"]},
+      {"evidenceId":"E3","label":"双切主用输入端子 A–N","value":"231 V","remaining":1,"rulesOut":[]},
+      {"evidenceId":"E4","label":"双切主用输入端子 B–N","value":"231 V","remaining":1,"rulesOut":[]},
+      {"evidenceId":"E5","label":"双切主用输入端子 C–N","value":"231 V","remaining":1,"rulesOut":[]},
+      {"evidenceId":"E6","label":"主用采样端子 A–N","value":"0 V","remaining":1,"rulesOut":[]},
+      {"evidenceId":"E7","label":"主用采样端子 B–N","value":"231 V","remaining":1,"rulesOut":[]},
+      {"evidenceId":"E8","label":"主用采样端子 C–N","value":"231 V","remaining":1,"rulesOut":[]},
+      {"evidenceId":"E9","label":"双切主用输入端子 A 相 对 主用采样端子 A 相","value":"231 V","remaining":1,"rulesOut":[]}
+     ],
+     "suspectCount": 13,
+     "keyTests": [
+      {
+       "testId": "look:READY",
+       "label": "综合正常灯",
+       "rulesOut": ["HV_IN:line_dead","HV_IN:line_phase_loss","QF101:tripped","QF103:tripped","FU103:blown","T1:overtemp","Q401:tripped","Q401:pole_open"]
+      },
+      {"testId":"look:L_I_OK","label":"主用电源灯","rulesOut":["ATS:jam_II","ATS:hold_II","ATS:manual_II","ATS:aux_stuck"]}
+     ],
+     "restored": true
+    }
+   }
+  }
+ ]
+}
