@@ -7,9 +7,12 @@ type LampColor = 'red' | 'green' | 'yellow' | 'white';
 const HUE: Record<LampColor, string> = { red: COLOR.lampRed, green: COLOR.lampGreen, yellow: COLOR.lampYellow, white: COLOR.lampWhite };
 
 /** 每种颜色三档亮度各一份材质，换状态就是换材质 */
+/** 与柜面一致：闪 5 秒就停。一直闪又没有地方能关，会干扰阅读 */
+const BLINK_MS = 5000;
+
 export class Lamps {
   readonly #levels = new Map<LampColor, { on: MeshStandardMaterial; dim: MeshStandardMaterial; off: MeshStandardMaterial }>();
-  readonly #blinking = new Map<Mesh, LampColor>();
+  readonly #blinking = new Map<Mesh, { color: LampColor; until: number; done: boolean }>();
   readonly #lens: BufferGeometry = new SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2);
   readonly #steady: boolean;
 
@@ -37,18 +40,23 @@ export class Lamps {
   }
 
   set(lens: Mesh, color: LampColor, state: LampState): void {
-    if (state === 'blink' && !this.#steady) this.#blinking.set(lens, color);
-    else this.#blinking.delete(lens);
+    if (state === 'blink' && !this.#steady) {
+      if (this.#blinking.has(lens)) return;
+      this.#blinking.set(lens, { color, until: performance.now() + BLINK_MS, done: false });
+    } else this.#blinking.delete(lens);
     lens.material = this.#level(color)[state === 'blink' ? 'dim' : state];
   }
 
   get blinking(): boolean {
-    return this.#blinking.size > 0;
+    return [...this.#blinking.values()].some((b) => !b.done);
   }
 
-  /** 1 Hz，全站同相 */
+  /** 1 Hz，全站同相。停下后留在半亮 */
   flash(now: number): void {
-    for (const [lens, color] of this.#blinking) lens.material = this.#level(color)[now % 1000 < 500 ? 'on' : 'off'];
+    for (const [lens, b] of this.#blinking) {
+      b.done = now >= b.until;
+      lens.material = this.#level(b.color)[b.done ? 'dim' : now % 1000 < 500 ? 'on' : 'off'];
+    }
   }
 
   dispose(): void {
